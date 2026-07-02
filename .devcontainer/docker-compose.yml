@@ -1,0 +1,26 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dev-typing-app
+    volumes:
+      - ..:/workspace:cached
+    command: sleep infinity
+    environment:
+      - SQLITE_DB_PATH=/workspace/data/kukutype.db
+      - REDIS_URL=redis://redis:6379/0
+    network_mode: service:redis
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine
+    container_name: dev-typing-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  redis_data:
