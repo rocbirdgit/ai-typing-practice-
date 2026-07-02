@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>智练打字 - 横版封面</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0a0a0a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  canvas {
+    display: block;
+  }
+</style>
+</head>
+<body>
+<canvas id="canvas" width="1920" height="1080"></canvas>
+<script>
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+const W = canvas.width;
+const H = canvas.height;
+
+/**
+ * 绘制深色渐变背景
+ * 从左上到右下的炭黑渐变，营造沉浸感
+ */
+function drawBackground() {
+  const gradient = ctx.createLinearGradient(0, 0, W, H);
+  gradient.addColorStop(0, '#0d1117');
+  gradient.addColorStop(0.5, '#0a0a0f');
+  gradient.addColorStop(1, '#0d0d14');
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, W, H);
+}
+
+/**
+ * 绘制点阵网格背景
+ * 模拟数据可视化的网格感
+ */
+function drawDotGrid() {
+  const spacing = 40;
+  ctx.fillStyle = 'rgba(0, 255, 150, 0.04)';
+  for (let x = spacing / 2; x < W; x += spacing) {
+    for (let y = spacing / 2; y < H; y += spacing) {
+      ctx.beginPath();
+      ctx.arc(x, y, 1.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+}
+
+/**
+ * 绘制中心五维雷达图
+ * 这是画面的视觉核心和记忆点
+ */
+function drawRadarChart(cx, cy, radius) {
+  const axes = ['速度', '准确', '节奏', '稳定', '持久'];
+  const numAxes = axes.length;
+  const angleStep = (Math.PI * 2) / numAxes;
+  const startAngle = -Math.PI / 2;
+  const dataValues = [0.78, 0.95, 0.70, 0.85, 0.65];
+
+  // 绘制雷达网格（3层）
+  ctx.strokeStyle = 'rgba(0, 255, 150, 0.12)';
+  ctx.lineWidth = 1;
+  for (let level = 1; level <= 3; level++) {
+    const r = radius * (level / 3);
+    ctx.beginPath();
+    for (let i = 0; i <= numAxes; i++) {
+      const angle = startAngle + i * angleStep;
+      const x = cx + Math.cos(angle) * r;
+      const y = cy + Math.sin(angle) * r;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.stroke();
+  }
+
+  // 绘制坐标轴
+  ctx.strokeStyle = 'rgba(0, 255, 150, 0.15)';
+  ctx.lineWidth = 1;
+  for (let i = 0; i < numAxes; i++) {
+    const angle = startAngle + i * angleStep;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius);
+    ctx.stroke();
+  }
+
+  // 绘制数据区域（填充 + 发光效果）
+  ctx.save();
+  ctx.shadowColor = 'rgba(0, 255, 150, 0.6)';
+  ctx.shadowBlur = 30;
+  
+  const fillGradient = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+  fillGradient.addColorStop(0, 'rgba(0, 255, 150, 0.35)');
+  fillGradient.addColorStop(1, 'rgba(0, 255, 150, 0.1)');
+  
+  ctx.fillStyle = fillGradient;
+  ctx.strokeStyle = 'rgba(0, 255, 150, 0.9)';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  for (let i = 0; i <= numAxes; i++) {
+    const angle = startAngle + (i % numAxes) * angleStep;
+    const val = dataValues[i % numAxes];
+    const x = cx + Math.cos(angle) * radius * val;
+    const y = cy + Math.sin(angle) * radius * val;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+
+  // 绘制数据点
+  for (let i = 0; i < numAxes; i++) {
+    const angle = startAngle + i * angleStep;
+    const val = dataValues[i];
+    const x = cx + Math.cos(angle) * radius * val;
+    const y = cy + Math.sin(angle) * radius * val;
+    
+    ctx.save();
+    ctx.shadowColor = 'rgba(0, 255, 150, 0.8)';
+    ctx.shadowBlur = 15;
+    ctx.fillStyle = '#00ff96';
+    ctx.beginPath();
+    ctx.arc(x, y, 5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // 绘制轴标签
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+  ctx.font = '300 22px "PingFang SC", "Microsoft YaHei", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  for (let i = 0; i < numAxes; i++) {
+    const angle = startAngle + i * angleStep;
+    const labelRadius = radius + 40;
+    const x = cx + Math.cos(angle) * labelRadius;
+    const y = cy + Math.sin(angle) * labelRadius;
+    ctx.fillText(axes[i], x, y);
+  }
+
+  // 中心点脉冲
+  ctx.save();
+  ctx.shadowColor = 'rgba(0, 255, 150, 0.9)';
+  ctx.shadowBlur = 20;
+  ctx.fillStyle = '#00ff96';
+  ctx.beginPath();
+  ctx.arc(cx, cy, 6, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+/**
+ * 绘制装饰性数据线条
+ * 从中心向外扩散的光线效果
+ */
+function drawLightRays(cx, cy, maxRadius) {
+  const numRays = 12;
+  const angleStep = (Math.PI * 2) / numRays;
+  
+  ctx.save();
+  for (let i = 0; i < numRays; i++) {
+    const angle = i * angleStep;
+    const gradient = ctx.createLinearGradient(
+      cx + Math.cos(angle) * 180,
+      cy + Math.sin(angle) * 180,
+      cx + Math.cos(angle) * maxRadius,
+      cy + Math.sin(angle) * maxRadius
+    );
+    gradient.addColorStop(0, 'rgba(0, 255, 150, 0.25)');
+    gradient.addColorStop(1, 'rgba(0, 255, 150, 0)');
+    
+    ctx.strokeStyle = gradient;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(angle) * 180, cy + Math.sin(angle) * 180);
+    ctx.lineTo(cx + Math.cos(angle) * maxRadius, cy + Math.sin(angle) * maxRadius);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/**
+ * 绘制主标题
+ * 画面左侧的文字层级
+ */
+function drawTitleText() {
+  // 主标题
+  ctx.save();
+  ctx.shadowColor = 'rgba(0, 255, 150, 0.3)';
+  ctx.shadowBlur = 20;
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '700 92px "PingFang SC", "Microsoft YaHei", sans-serif';
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'top';
+  ctx.fillText('智练打字', 160, 180);
+  ctx.restore();
+
+  // 英文副标题
+  ctx.fillStyle = 'rgba(0, 255, 150, 0.9)';
+  ctx.font = '400 28px "SF Mono", "Consolas", monospace';
+  ctx.textAlign = 'left';
+  ctx.fillText('AI  DRIVEN  TYPING  TRAINER', 160, 290);
+
+  // 分隔线
+  ctx.strokeStyle = 'rgba(0, 255, 150, 0.4)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(160, 335);
+  ctx.lineTo(320, 335);
+  ctx.stroke();
+
+  // 标语
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+  ctx.font = '300 26px "PingFang SC", "Microsoft YaHei", sans-serif';
+  ctx.fillText('让手指跟上你的思维速度', 160, 355);
+}
+
+/**
+ * 绘制核心数据展示
+ * 左下角的关键指标卡片
+ */
+function drawStatsCards() {
+  const startX = 160;
+  const startY = 720;
+  const cardW = 200;
+  const cardH = 120;
+  const gap = 30;
+
+  const stats = [
+    { value: '80', label: 'WPM 速度', sub: '字/分钟' },
+    { value: '95%', label: '准确率', sub: '精准敲击' },
+    { value: '5维', label: 'AI 分析', sub: '全面诊断' }
+  ];
+
+  stats.forEach((stat, i) => {
+    const x = startX + i * (cardW + gap);
+    const y = startY;
+
+    // 卡片背景（玻璃拟态）
+    ctx.save();
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.03)';
+    ctx.strokeStyle = 'rgba(0, 255, 150, 0.15)';
+    ctx.lineWidth = 1;
+    
+    // 圆角矩形
+    const r = 12;
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + cardW - r, y);
+    ctx.quadraticCurveTo(x + cardW, y, x + cardW, y + r);
+    ctx.lineTo(x + cardW, y + cardH - r);
+    ctx.quadraticCurveTo(x + cardW, y + cardH, x + cardW - r, y + cardH);
+    ctx.lineTo(x + r, y + cardH);
+    ctx.quadraticCurveTo(x, y + cardH, x, y + cardH - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    // 数值
+    ctx.save();
+    ctx.shadowColor = 'rgba(0, 255, 150, 0.4)';
+    ctx.shadowBlur = 10;
+    ctx.fillStyle = '#00ff96';
+    ctx.font = '700 42px "SF Mono", "Consolas", monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    ctx.fillText(stat.value, x + cardW / 2, y + 20);
+    ctx.restore();
+
+    // 标签
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+    ctx.font = '500 18px "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(stat.label, x + cardW / 2, y + 72);
+
+    // 副标签
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+    ctx.font = '300 14px "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.fillText(stat.sub, x + cardW / 2, y + 98);
+  });
+}
+
+/**
+ * 绘制右上角开源标签
+ * GitHub 开源标识
+ */
+function drawOpenSourceBadge() {
+  const x = W - 200;
+  const y = 60;
+
+  // 标签背景
+  ctx.save();
+  ctx.fillStyle = 'rgba(0, 255, 150, 0.08)';
+  ctx.strokeStyle = 'rgba(0, 255, 150, 0.3)';
+  ctx.lineWidth = 1.5;
+  
+  const r = 24;
+  ctx.beginPath();
+  ctx.moveTo(x - 80 + r, y - 25);
+  ctx.lineTo(x + 80 - r, y - 25);
+  ctx.quadraticCurveTo(x + 80, y - 25, x + 80, y - 25 + r);
+  ctx.lineTo(x + 80, y + 25 - r);
+  ctx.quadraticCurveTo(x + 80, y + 25, x + 80 - r, y + 25);
+  ctx.lineTo(x - 80 + r, y + 25);
+  ctx.quadraticCurveTo(x - 80, y + 25, x - 80, y + 25 - r);
+  ctx.lineTo(x - 80, y - 25 + r);
+  ctx.quadraticCurveTo(x - 80, y - 25, x - 80 + r, y - 25);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+
+  // GitHub 图标（简化版）
+  ctx.save();
+  ctx.fillStyle = 'rgba(0, 255, 150, 0.9)';
+  ctx.font = '600 16px "SF Mono", "Consolas", monospace';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('★ OPEN SOURCE', x, y);
+  ctx.restore();
+}
+
+/**
+ * 绘制底部版本信息
+ * 右下角的小字
+ */
+function drawFooter() {
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+  ctx.font = '300 16px "PingFang SC", "Microsoft YaHei", sans-serif';
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'bottom';
+  ctx.fillText('github.com/yourname/kukutype', W - 80, H - 50);
+}
+
+/**
+ * 绘制浮动装饰粒子
+ * 增加画面的科技感和层次感
+ */
+function drawFloatingParticles() {
+  const particles = [
+    { x: 1200, y: 150, r: 3, o: 0.6 },
+    { x: 1400, y: 250, r: 2, o: 0.4 },
+    { x: 1550, y: 180, r: 4, o: 0.5 },
+    { x: 1700, y: 300, r: 2.5, o: 0.3 },
+    { x: 1650, y: 850, r: 3, o: 0.5 },
+    { x: 1500, y: 920, r: 2, o: 0.3 },
+    { x: 1750, y: 750, r: 3.5, o: 0.4 },
+    { x: 200, y: 950, r: 2.5, o: 0.3 },
+    { x: 350, y: 100, r: 2, o: 0.4 },
+    { x: 500, y: 50, r: 3, o: 0.25 }
+  ];
+
+  particles.forEach(p => {
+    ctx.save();
+    ctx.shadowColor = 'rgba(0, 255, 150, 0.8)';
+    ctx.shadowBlur = 10;
+    ctx.fillStyle = `rgba(0, 255, 150, ${p.o})`;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  });
+}
+
+// 组合所有元素
+drawBackground();
+drawDotGrid();
+drawLightRays(W * 0.68, H * 0.48, 450);
+drawRadarChart(W * 0.68, H * 0.48, 200);
+drawFloatingParticles();
+drawTitleText();
+drawStatsCards();
+drawOpenSourceBadge();
+drawFooter();
+
+// 导出提示
+console.log('封面绘制完成，尺寸: 1920x1080');
+</script>
+</body>
+</html>

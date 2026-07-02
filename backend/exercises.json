@@ -1,0 +1,75 @@
+{
+  "basic_syllable": [
+    { "prompt_pinyin": ["ba"], "answer_hanzi": ["八"] },
+    { "prompt_pinyin": ["pa"], "answer_hanzi": ["爬"] },
+    { "prompt_pinyin": ["ma"], "answer_hanzi": ["妈"] },
+    { "prompt_pinyin": ["fa"], "answer_hanzi": ["发"] },
+    { "prompt_pinyin": ["da"], "answer_hanzi": ["大"] },
+    { "prompt_pinyin": ["ta"], "answer_hanzi": ["他"] },
+    { "prompt_pinyin": ["na"], "answer_hanzi": ["拿"] },
+    { "prompt_pinyin": ["la"], "answer_hanzi": ["拉"] },
+    { "prompt_pinyin": ["ga"], "answer_hanzi": ["嘎"] },
+    { "prompt_pinyin": ["ka"], "answer_hanzi": ["卡"] },
+    { "prompt_pinyin": ["ha"], "answer_hanzi": ["哈"] },
+    { "prompt_pinyin": ["chi"], "answer_hanzi": ["吃"] },
+    { "prompt_pinyin": ["shi"], "answer_hanzi": ["是"] },
+    { "prompt_pinyin": ["ri"], "answer_hanzi": ["日"] },
+    { "prompt_pinyin": ["zi"], "answer_hanzi": ["字"] },
+    { "prompt_pinyin": ["ci"], "answer_hanzi": ["次"] },
+    { "prompt_pinyin": ["si"], "answer_hanzi": ["四"] },
+    { "prompt_pinyin": ["zhuang"], "answer_hanzi": ["装"] },
+    { "prompt_pinyin": ["chuang"], "answer_hanzi": ["窗"] },
+    { "prompt_pinyin": ["shuang"], "answer_hanzi": ["双"] }
+  ],
+  "whole_syllable": [
+    { "prompt_pinyin": ["yi"], "answer_hanzi": ["一"] },
+    { "prompt_pinyin": ["wu"], "answer_hanzi": ["五"] },
+    { "prompt_pinyin": ["yu"], "answer_hanzi": ["鱼"] },
+    { "prompt_pinyin": ["ye"], "answer_hanzi": ["也"] },
+    { "prompt_pinyin": ["yue"], "answer_hanzi": ["月"] },
+    { "prompt_pinyin": ["yuan"], "answer_hanzi": ["元"] },
+    { "prompt_pinyin": ["yin"], "answer_hanzi": ["音"] },
+    { "prompt_pinyin": ["yun"], "answer_hanzi": ["云"] },
+    { "prompt_pinyin": ["ying"], "answer_hanzi": ["影"] },
+    { "prompt_pinyin": ["zhi"], "answer_hanzi": ["知"] }
+  ],
+  "common_word": [
+    { "prompt_pinyin": ["shu", "fu"], "answer_hanzi": ["舒", "服"] },
+    { "prompt_pinyin": ["peng", "you"], "answer_hanzi": ["朋", "友"] },
+    { "prompt_pinyin": ["xue", "xi"], "answer_hanzi": ["学", "习"] },
+    { "prompt_pinyin": ["gong", "zuo"], "answer_hanzi": ["工", "作"] },
+    { "prompt_pinyin": ["sheng", "huo"], "answer_hanzi": ["生", "活"] },
+    { "prompt_pinyin": ["kuai", "le"], "answer_hanzi": ["快", "乐"] },
+    { "prompt_pinyin": ["jian", "kang"], "answer_hanzi": ["健", "康"] },
+    { "prompt_pinyin": ["mei", "li"], "answer_hanzi": ["美", "丽"] },
+    { "prompt_pinyin": ["dong", "xi"], "answer_hanzi": ["东", "西"] },
+    { "prompt_pinyin": ["nan", "bei"], "answer_hanzi": ["南", "北"] }
+  ],
+  "confusing_word": [
+    { "prompt_pinyin": ["san", "lin"], "answer_hanzi": ["三", "林"], "hint": "平舌音+前鼻音" },
+    { "prompt_pinyin": ["shan", "ling"], "answer_hanzi": ["山", "灵"], "hint": "翘舌音+后鼻音" },
+    { "prompt_pinyin": ["si", "shi"], "answer_hanzi": ["四", "十"], "hint": "平翘舌辨析" },
+    { "prompt_pinyin": ["zi", "zhi"], "answer_hanzi": ["字", "纸"], "hint": "平翘舌辨析" },
+    { "prompt_pinyin": ["cen", "shen"], "answer_hanzi": ["参", "深"], "hint": "前后鼻音辨析" },
+    { "prompt_pinyin": ["ceng", "sheng"], "answer_hanzi": ["层", "生"], "hint": "前后鼻音辨析" },
+    { "prompt_pinyin": ["xin", "xing"], "answer_hanzi": ["心", "星"], "hint": "前后鼻音辨析" },
+    { "prompt_pinyin": ["zhen", "zheng"], "answer_hanzi": ["真", "正"], "hint": "前后鼻音辨析" }
+  ],
+  "sentence": [
+    { "prompt_pinyin": ["wo", "ai", "xue", "xi"], "answer_hanzi": ["我", "爱", "学", "习"] },
+    { "prompt_pinyin": ["jin", "tian", "tian", "qi", "hen", "hao"], "answer_hanzi": ["今", "天", "天", "气", "很", "好"] },
+    { "prompt_pinyin": ["wo", "men", "yi", "qi", "qu", "wan"], "answer_hanzi": ["我", "们", "一", "起", "去", "玩"] },
+    { "prompt_pinyin": ["shu", "shan", "you", "lu", "qin", "wei", "jing"], "answer_hanzi": ["书", "山", "有", "路", "勤", "为", "径"] },
+    { "prompt_pinyin": ["xue", "hai", "wu", "ya", "ku", "zuo", "zhou"], "answer_hanzi": ["学", "海", "无", "涯", "苦", "作", "舟"] }
+  ],
+  "article": [
+    {
+      "prompt_pinyin": ["chun", "tian", "lai", "le", "da", "di", "shang", "de", "hua", "dou", "kai", "le", "hong", "de", "xiang", "huo", "fen", "de", "xiang", "xia", "bai", "de", "xiang", "xue"],
+      "answer_hanzi": ["春", "天", "来", "了", "大", "地", "上", "的", "花", "都", "开", "了", "红", "的", "像", "火", "粉", "的", "像", "霞", "白", "的", "像", "雪"]
+    },
+    {
+      "prompt_pinyin": ["xiao", "ming", "shi", "ge", "hao", "hai", "zi", "ta", "mei", "tian", "dou", "ren", "zhen", "xue", "xi", "hai", "jing", "chang", "bang", "zhu", "tong", "xue", "da", "jia", "dou", "hen", "xi", "huan", "ta"],
+      "answer_hanzi": ["小", "明", "是", "个", "好", "孩", "子", "他", "每", "天", "都", "认", "真", "学", "习", "还", "经", "常", "帮", "助", "同", "学", "大", "家", "都", "很", "喜", "欢", "他"]
+    }
+  ]
+}
