@@ -9,6 +9,7 @@
   <a href="#技术栈">🛠️ 技术栈</a> ·
   <a href="#快速开始">⚡ 快速开始</a> ·
   <a href="#docker-部署">🐳 Docker 部署</a> ·
+  <a href="#codespaces-一键开发">☁️ Codespaces</a> ·
   <a href="#项目结构">📂 项目结构</a> ·
   <a href="#许可证">📄 许可证</a>
 </p>
@@ -147,10 +148,38 @@ docker compose up -d
 
 ---
 
+## ☁️ Codespaces 一键开发
+
+点击 GitHub 仓库首页的 **Code → Codespaces → Create codespace on main**，即可在云端一键启动完整开发环境，无需本地安装任何依赖。
+
+### 包含内容
+- Python 3.11 + Node.js 18 + pnpm
+- 自动安装 Python 依赖和 npm 依赖
+- 自动初始化 SQLite 数据库
+- 自动启动后端（8000端口）和前端（5173端口）
+- 预配置 VS Code 扩展（Python、Volar、ESLint、Prettier、Docker 等）
+- Redis 缓存服务
+
+### 使用方式
+
+1. 在 GitHub 仓库页面点击 **Code** 按钮
+2. 切换到 **Codespaces** 选项卡
+3. 点击 **Create codespace on main**
+4. 等待环境构建完成（约 2-3 分钟）
+5. 前后端自动启动，在弹出的端口面板中点击前端地址即可预览
+
+---
+
 ## 📂 项目结构
 
 ```
 ai-typing-practice/
+├── .devcontainer/          # Dev Container 配置（GitHub Codespaces）
+│   ├── devcontainer.json   # 主配置文件
+│   ├── docker-compose.yml  # 开发环境编排
+│   ├── Dockerfile          # 开发镜像构建
+│   ├── post-create.sh      # 容器创建后执行（装依赖+初始化）
+│   └── post-start.sh       # 容器启动后执行（启动前后端服务）
 ├── backend/                 # 后端服务（FastAPI）
 │   ├── core/                # 核心配置
 │   │   ├── config.py        # 配置管理
